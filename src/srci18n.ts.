@@ -1,0 +1,186 @@
+import { CommentatorPersona, Language, MatchEventType } from './types';
+
+export interface UiLabels {
+  appTitle: string;
+  dir: 'rtl' | 'ltr';
+  startMatch: string;
+  pauseMatch: string;
+  resetMatch: string;
+  minuteLabel: string;
+  goal: string;
+  chance: string;
+  card: string;
+  substitution: string;
+  home: string;
+  away: string;
+}
+
+export const UI_LABELS: Record<Language, UiLabels> = {
+  ar: {
+    appTitle: 'بيتش بالس أونلاين',
+    dir: 'rtl',
+    startMatch: 'بدء المباراة',
+    pauseMatch: 'إيقاف مؤقت',
+    resetMatch: 'إعادة ضبط',
+    minuteLabel: 'دقيقة',
+    goal: 'هدف',
+    chance: 'فرصة خطيرة',
+    card: 'بطاقة صفراء',
+    substitution: 'تبديل',
+    home: 'صاحب الأرض',
+    away: 'الضيف',
+  },
+  fr: {
+    appTitle: 'PitchPulse Online',
+    dir: 'ltr',
+    startMatch: 'Démarrer',
+    pauseMatch: 'Pause',
+    resetMatch: 'Réinitialiser',
+    minuteLabel: 'Min',
+    goal: 'But',
+    chance: 'Occasion',
+    card: 'Carton',
+    substitution: 'Remplacement',
+    home: 'Domicile',
+    away: 'Extérieur',
+  },
+  en: {
+    appTitle: 'PitchPulse Online',
+    dir: 'ltr',
+    startMatch: 'Start Match',
+    pauseMatch: 'Pause',
+    resetMatch: 'Reset',
+    minuteLabel: 'Min',
+    goal: 'Goal',
+    chance: 'Chance',
+    card: 'Card',
+    substitution: 'Sub',
+    home: 'Home',
+    away: 'Away',
+  },
+};
+
+export const COMMENTATOR_NAMES: Record<CommentatorPersona, Record<Language, string>> = {
+  chawali: {
+    ar: 'عصام الشوالي',
+    fr: 'Issam Chaouali',
+    en: 'Issam Chaouali',
+  },
+  derradji: {
+    ar: 'حفيظ دراجي',
+    fr: 'Hafid Derradji',
+    en: 'Hafid Derradji',
+  },
+  khlif: {
+    ar: 'رؤوف خليف',
+    fr: 'Raouf Khlif',
+    en: 'Raouf Khlif',
+  },
+};
+
+const TEMPLATES: Record<
+  CommentatorPersona,
+  Record<Language, Record<MatchEventType, string>>
+> = {
+  chawali: {
+    ar: {
+      kickoff: 'انطلقت صافرة البداية، والمدرجات تشتعل!',
+      goal: 'يا سلام! هدف يشعل الليلة لصالح {team} ({player})!',
+      chance: 'قريبة جداً! تسديدة خطيرة لـ {team} تمر بسلام!',
+      card: 'بطاقة صفراء مستحقة على {team} لتهدئة الإيقاع.',
+      substitution: 'ورقة تكتيكية جديدة من دكة {team} لتغيير المسار.',
+      halftime: 'نهاية الشوط الأول والنتيجة لا تزال مفتوحة.',
+      fulltime: 'صافرة النهاية بعد سهرة كروية حافلة.',
+    },
+    fr: {
+      kickoff: 'Coup d’envoi donné, l’ambiance est électrique !',
+      goal: 'Incroyable ! But pour {team} ({player}) !',
+      chance: 'Tout près ! Frappe dangereuse de {team} !',
+      card: 'Carton jaune pour {team} afin de calmer le jeu.',
+      substitution: 'Changement tactique pour {team}.',
+      halftime: 'Mi-temps, tout reste à jouer.',
+      fulltime: 'Fin du match sur un final haletant.',
+    },
+    en: {
+      kickoff: 'Kickoff! The stadium is already roaring.',
+      goal: 'What a strike! Goal for {team} ({player})!',
+      chance: 'So close! Dangerous effort from {team}.',
+      card: 'Yellow card shown to {team} to cool things down.',
+      substitution: 'Tactical substitution for {team}.',
+      halftime: 'Half-time whistle, everything is still open.',
+      fulltime: 'Full-time after an intense match.',
+    },
+  },
+  derradji: {
+    ar: {
+      kickoff: 'بداية المباراة بتركيز عالٍ وحسابات دقيقة.',
+      goal: 'في المرمى! {team} يضرب بقوة عبر {player}.',
+      chance: 'مناورة ذكية لـ {team} كادت تفتح الباب.',
+      card: 'تدخل متأخر وبطاقة صفراء في سجل {team}.',
+      substitution: 'تعديل على الخطوط لـ {team} للحفاظ على النسق.',
+      halftime: 'استراحة الشوط الأول وتقييم الأوراق.',
+      fulltime: 'ختام المواجهة بعد صراع تكتيكي طويل.',
+    },
+    fr: {
+      kickoff: 'Début de la rencontre sous haute intensité.',
+      goal: 'Au fond ! {team} frappe fort grâce à {player}.',
+      chance: 'Belle action de {team}, ça passe tout près.',
+      card: 'Intervention en retard, carton jaune pour {team}.',
+      substitution: 'Ajustement tactique sur le banc de {team}.',
+      halftime: 'Pause citron, place aux consignes.',
+      fulltime: 'C’est terminé après un duel très disputé.',
+    },
+    en: {
+      kickoff: 'Underway with high focus and tight margins.',
+      goal: 'Into the net! {team} strikes through {player}.',
+      chance: 'Smart buildup from {team}, just wide.',
+      card: 'Late challenge, yellow card for {team}.',
+      substitution: 'Lineup adjustment from {team}.',
+      halftime: 'Half-time, managers adjust their plans.',
+      fulltime: 'Full-time after a tightly contested battle.',
+    },
+  },
+  khlif: {
+    ar: {
+      kickoff: 'صافرة الحكم تعلن انطلاق الحكاية.',
+      goal: 'جووول! لمسة حاسمة لـ {team} بتوقيع {player}.',
+      chance: 'فرصة تهز الشباك الخارجية لـ {team}.',
+      card: 'إنذار لـ {team} واللعب يتوقف لثوانٍ.',
+      substitution: 'دخول بديل لـ {team} لإضافة نفس جديد.',
+      halftime: 'صافرة الشوط الأول والجمهور يترقب.',
+      fulltime: 'نهاية اللقاء وتبقى التفاصيل هي العنوان.',
+    },
+    fr: {
+      kickoff: 'L’arbitre lance la rencontre.',
+      goal: 'But ! Finition clinique de {team} par {player}.',
+      chance: 'Occasion franche pour {team}, hors cadre.',
+      card: 'Avertissement pour {team}, le jeu reprend.',
+      substitution: 'Sang neuf pour {team}.',
+      halftime: 'C’est la pause, suspense intact.',
+      fulltime: 'Coups de sifflet finaux.',
+    },
+    en: {
+      kickoff: 'The referee gets us underway.',
+      goal: 'Goal! Clinical finish from {team} via {player}.',
+      chance: 'Big chance for {team}, just off target.',
+      card: 'Caution for {team}, play resumes shortly.',
+      substitution: 'Fresh legs brought on for {team}.',
+      halftime: 'Half-time, suspense remains.',
+      fulltime: 'Full-time whistle.',
+    },
+  },
+};
+
+export function buildCommentary(
+  persona: CommentatorPersona,
+  language: Language,
+  eventType: MatchEventType,
+  teamName: string,
+  playerName?: string
+): string {
+  const template = TEMPLATES[persona][language][eventType];
+  const playerLabel =
+    playerName?.trim() ||
+    (language === 'ar' ? 'اللاعب' : language === 'fr' ? 'le joueur' : 'the player');
+  return template.replace('{team}', teamName).replace('{player}', playerLabel);
+}
